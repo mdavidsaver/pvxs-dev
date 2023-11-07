@@ -333,7 +333,17 @@ public:
     static
     Context fromEnv();
 
+    /** Apply (in part) updated configuration
+     *
+     * Currently, only updates TLS configuration.  Causes all in-progress
+     * Operations to be disconnected.
+     *
+     * @since UNRELEASED
+     */
+    void reconfigure(const Config&);
+
     //! effective config of running client
+    //! @since UNRELEASED Reference invalidated by a call to reconfigure()
     const Config& config() const;
 
     /** Force close the client.
