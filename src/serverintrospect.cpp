@@ -122,7 +122,8 @@ struct ServerIntrospectControl final : public server::ConnectOp
         if(!serv)
             return;
         std::string m(msg); // copy for bind
-        serv->acceptor_loop.dispatch([this, lvl, m](){
+        auto op(this->op);
+        serv->acceptor_loop.dispatch([op, lvl, m](){
             if(auto oper = op.lock()) {
                 if(auto chan = oper->chan.lock()) {
                     if(auto conn = chan->conn.lock()) {
