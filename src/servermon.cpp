@@ -63,6 +63,8 @@ struct MonitorOp final : public ServerOp
     bool first=true;
     // finish() called
     bool finished=false;
+    // note handoff from ServerMonitorSetup to ServerMonitorControl
+    bool under_control=false;
     size_t window=0u, limit=4u;
     size_t low=0u, high=0u;
     size_t ackAt=1u;
@@ -408,12 +410,13 @@ struct ServerMonitorSetup final : public server::MonitorSetupOp
             return ret;
         serv->acceptor_loop.call([this, &type, &ret, &mask](){
             if(auto oper = op.lock()) {
-                if(oper->state!=ServerOp::Creating)
+                if(oper->state!=ServerOp::Creating || oper->under_control)
                     return;
                 oper->type = std::move(type);
                 oper->pvMask = std::move(mask);
-                ret.reset(new ServerMonitorControl(this, server, _name, oper));
                 MonitorOp::doReply(oper);
+                ret.reset(new ServerMonitorControl(this, server, _name, oper));
+                oper->under_control = true;
             }
         });
         if(!ret)
@@ -431,7 +434,7 @@ struct ServerMonitorSetup final : public server::MonitorSetupOp
         auto op(this->op);
         serv->acceptor_loop.dispatch([op, msg]() mutable {
             if(auto oper = op.lock()) {
-                if(oper->state==ServerOp::Creating) {
+                if(oper->state==ServerOp::Creating && !oper->under_control) {
                     oper->msg = std::move(msg);
                     MonitorOp::doReply(oper);
                 }
@@ -445,7 +448,7 @@ struct ServerMonitorSetup final : public server::MonitorSetupOp
             return;
         serv->acceptor_loop.call([this, &fn](){
             if(auto oper = op.lock()) {
-                if(oper->state != ServerOp::Dead)
+                if(oper->state != ServerOp::Dead && !oper->under_control)
                     oper->onClose = std::move(fn);
             }
         });
