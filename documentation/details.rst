@@ -182,6 +182,13 @@ When committing changes please do:
 * Break up changes into multiple commits where reasonable
 * Include whitespace only changes as separate commits
 
+Copyright
+---------
+
+PVXS does not at this time require an explicit copyright grant.
+The listed Author(s) of a contribution are expected to have legal authority to contribute
+their proposed changes under the terms laid out in the ``LICENSE`` file.
+
 .. _contributors:
 
 Contributors
@@ -191,22 +198,41 @@ Who did the `work <https://github.com/epics-base/pvxs/graphs/contributors>`_ to 
 
 .. comment: git log --format=format:%aN|sort -u|while read aa; do echo "* $aa"; done
 
+* Abraham Wolk
 * Alexander Wells
+* Andrea Michelotti
+* Andrew Johnson
+* Anze Zagar
 * Basil Aljamal
 * Bruno Martins
-* Érico Nogueira
+* Claudio Bisegni
+* Derek Steinkamp
+* Érico Nogueira Rolim
+* Gabriel Fedel
 * George McIntyre
+* Graeme Winter
 * Henrique Silva
+* Ivan Finch
+* Joao Paulo Martins
+* Jure Varlec
 * karlosp
 * Klemen Vodopivec
 * Michael Davidsaver
+* Mike Smith
+* Ollie Copping
 * Peter Milne
+* Ralph Lange
+* Rémi Nicole
+* Sang Woo Kim
 * Simon Rose
 * Thomas Ives
+* Thorsten Hellert
+* Joseph Ware
+* Zoheb Shaikh
 
 Those who supported this work.
 
-* `ALS-U <https://als.lbl.gov/als-u/overview/>`_ project at `Berkeley Lab <https://www.lbl.gov/>`_
+* `ALS <https://als.lbl.gov/>`_ and the `ALS-U <https://als.lbl.gov/als-u/overview/>`_ upgrade project at `Berkeley Lab <https://www.lbl.gov/>`_
 * `Diamond Light Source <https://www.diamond.ac.uk/>`_
 * `European Spallation Source <https://europeanspallationsource.se/>`_
 * `Fermilab <https://fnal.gov/>`_
