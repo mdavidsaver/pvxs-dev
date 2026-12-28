@@ -269,7 +269,7 @@ decltype (IfaceMap::Current::byIndex) IfaceMap::_refresh() {
     try {
         for(const ifaddrs* ifa = addrs; ifa; ifa = ifa->ifa_next) {
             const auto af = ifa->ifa_addr ? ifa->ifa_addr->sa_family : AF_UNSPEC;
-            if((af!=AF_INET && af!=AF_INET6) || ifa->ifa_name[0]=='\0') {
+            if(ifa->ifa_name[0]=='\0') {
                 log_debug_printf(logiface, "Ignoring interface '%s' address family=%d\n",
                                  ifa->ifa_name, af);
                 continue;
@@ -294,6 +294,8 @@ decltype (IfaceMap::Current::byIndex) IfaceMap::_refresh() {
                 assert(pair.second);
                 it = pair.first;
             }
+            if(af!=AF_INET && af!=AF_INET6)
+                continue;
 
             if(af==AF_INET6) {
                 auto addr6 = (sockaddr_in6*)&ifa->ifa_addr;
