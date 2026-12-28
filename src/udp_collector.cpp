@@ -297,7 +297,7 @@ bool UDPCollector::handle_one(const IfaceMap::Current& ifinfo)
             origin = Forwarding;
             replySrc = origDest;
 
-        } else {
+        } else if(origDest.isMCast()) {
             // mcast
             // reply from an arbitrary address on the source interface
             bool found = false;
@@ -312,6 +312,11 @@ bool UDPCollector::handle_one(const IfaceMap::Current& ifinfo)
                 // let host mcast routing try...
                 replySrc = SockAddr(origDest.family(), origDest.port());
             }
+
+        } else {
+            // dest is ... something else?
+            // Let the OS try to figure this out...
+            replySrc = SockAddr(origDest.family(), origDest.port());
         }
     }
 
