@@ -132,7 +132,7 @@ jobs:
             extra: "CMD_CPPFLAGS=\"-U_FORTIFY_SOURCE\""
 
           - name: OSX
-            os: macos-latest
+            os: macos-26-intel
             cmp: clang
             configuration: default
             base: "7.0"

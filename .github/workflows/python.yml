@@ -167,35 +167,35 @@ jobs:
             py: "3.14t"
             arch: win_amd64
 
-          - os: macos-latest
+          - os: macos-26-intel
             py: "3.8"
             arch: macosx_11_0_universal2
 
-          - os: macos-latest
+          - os: macos-26-intel
             py: "3.9"
             arch: macosx_11_0_universal2
 
-          - os: macos-latest
+          - os: macos-26-intel
             py: "3.10"
             arch: macosx_11_0_universal2
 
-          - os: macos-latest
+          - os: macos-26-intel
             py: "3.11"
             arch: macosx_11_0_universal2
 
-          - os: macos-latest
+          - os: macos-26-intel
             py: "3.12"
             arch: macosx_11_0_universal2
 
-          - os: macos-latest
+          - os: macos-26-intel
             py: "3.13"
             arch: macosx_11_0_universal2
 
-          - os: macos-latest
+          - os: macos-26-intel
             py: "3.14"
             arch: macosx_11_0_universal2
 
-          - os: macos-latest
+          - os: macos-26-intel
             py: "3.14t"
             arch: macosx_11_0_universal2
 
