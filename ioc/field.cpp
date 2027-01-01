@@ -10,6 +10,7 @@
 #include <sstream>
 #include <utility>
 
+#include <dataimpl.h>
 #include "field.h"
 #include "typeutils.h"
 
@@ -57,13 +58,14 @@ Value Field::findIn(Value valueTarget) const {
         for (const auto& component: fieldName.fieldNameComponents) {
             valueTarget = valueTarget[component.name];
             if (component.isArray()) {
-                // Get required array capacity
-                auto index = component.index;
+                // extract existing array of Value for modification
                 auto constValueArray = valueTarget.as<shared_array<const Value>>();
-                valueTarget = shared_array<const Value>();
+                // maybe leave constValueArray with a unique ref. for efficient thaw()
+                valueTarget.from(shared_array<const Value>());
                 shared_array<Value> valueArray(constValueArray.thaw());
-                auto size = valueArray.size();
-                if ((index + 1) > size) {
+
+                auto index = component.index;
+                if (index >= valueArray.size()) {
                     valueArray.resize(index + 1);
                 }
 
@@ -72,8 +74,19 @@ Value Field::findIn(Value valueTarget) const {
                 if (!newElement) {
                     // Only allocate new member if it is not already allocated
                     valueArray[index] = newElement = valueTarget.allocMember();
+
+                } else {
+                    auto nref = Value::Helper::store(newElement).use_count();
+                    // references in this frame: newElement, valueArray[index]
+                    if(nref < 2 ) {
+                        throw std::logic_error(SB()<<__func__<<" bad nref="<<nref<<" : "<<fieldName);
+
+                    } else if(nref > 2) {
+                        // there are more refs. so must copy
+                        valueArray[index] = newElement = newElement.clone();
+                    }
                 }
-                valueTarget = valueArray.freeze();
+                valueTarget.from(valueArray.freeze());
                 valueTarget = newElement;
             }
         }
