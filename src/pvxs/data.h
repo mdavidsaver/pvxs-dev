@@ -943,6 +943,12 @@ std::ostream& operator<<(std::ostream& strm, const Value& val)
     return strm<<val.format();
 }
 
+namespace detail {
+void uniquify<Value>::doit(Value& v) {
+    v = v.clone();
+}
+} // namespace detail
+
 //! Encoding and decoding Value as a byte array
 namespace xcode {
 

@@ -206,6 +206,15 @@ void convertArr(ArrayType dtype,       void *dbase,
 PVXS_API
 shared_array<void> copyAs(ArrayType dtype, ArrayType stype, const void *sbase, size_t count);
 
+template<typename E>
+struct uniquify {
+    static inline void doit(E&) {}; // most types can not be shared
+};
+template<>
+struct uniquify<Value> {
+    static inline void doit(Value&); // clone()
+};
+
 } // namespace detail
 
 /** std::vector-like contiguous array of items passed by reference.
@@ -483,7 +492,8 @@ public:
 
     /** Return non-const (maybe) copy.  consuming this
      * @post empty()==true
-     * @since 1.1.2
+     * @since UNRELEASED When E is const Value, also clone() all non-empty elements.
+     * @since 1.1.2 Added
      *
      * If unique(), transforms this reference into the returned const reference.
      * If not unique(), returns a copy and clears this reference.
@@ -501,6 +511,11 @@ public:
             shared_array<typename std::remove_const<E>::type> ret(this->_data.get(),
                                                                   this->_data.get() + this->_count);
             this->clear();
+            if(std::is_same<typename std::remove_const<E>::type,Value>::value) {
+                for(auto& e : ret) {
+                    detail::uniquify<typename std::remove_const<E>::type>::doit(e);
+                }
+            }
             return ret;
         }
     }
